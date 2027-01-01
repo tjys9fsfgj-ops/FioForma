@@ -3,6 +3,7 @@ import { getCart } from '@/lib/cart';
 import { getCurrentUser } from '@/lib/session';
 import { getSettings } from '@/lib/settings';
 import { Logo } from './logo';
+import { MobileMenu } from './mobile-menu';
 
 const navigation = [
   { href: '/catalogo', label: 'Moldes' },
@@ -40,7 +41,7 @@ export async function Header() {
       <div className="container-page grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-4 sm:h-[88px]">
         {/* Esquerda: menu (celular) e busca (desktop) */}
         <div className="flex items-center">
-          <details className="group lg:hidden">
+          <MobileMenu>
             <summary
               className="flex h-10 w-10 cursor-pointer list-none items-center justify-center text-ink marker:content-none [&::-webkit-details-marker]:hidden"
               aria-label="Abrir menu"
@@ -70,7 +71,7 @@ export async function Header() {
                 </Link>
               </nav>
             </div>
-          </details>
+          </MobileMenu>
 
           <form action="/catalogo" method="get" role="search" className="hidden items-center lg:flex">
             <label htmlFor="header-search" className="sr-only">

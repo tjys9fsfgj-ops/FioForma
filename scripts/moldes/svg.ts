@@ -45,9 +45,9 @@ function nameLines(name: string): string[] {
   return best;
 }
 
-function envelope(m: Molde): string {
+export function envelopeSvg(m: Molde): string {
   const lines = nameLines(m.name);
-  const nameY = lines.length === 1 ? 300 : 270;
+  const nameY = 300;
   return `
   <rect width="900" height="1200" fill="${PAPER}"/>
   <rect x="40" y="40" width="820" height="1120" fill="none" stroke="${WINE}" stroke-width="4"/>
@@ -135,7 +135,7 @@ function render(body: string, width: number, height: number): Buffer {
 }
 
 export function renderImage(kind: ImageKind, m: Molde): Buffer {
-  const body = kind === 'envelope' ? envelope(m) : kind === 'tecnico' ? tecnico(m) : corte(m);
+  const body = kind === 'envelope' ? envelopeSvg(m) : kind === 'tecnico' ? tecnico(m) : corte(m);
   return render(body, 900, 1200);
 }
 

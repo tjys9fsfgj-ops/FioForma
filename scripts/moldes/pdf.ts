@@ -207,7 +207,8 @@ function layoutPieces(variant: Variant, maxW: number): { placed: Placed[]; width
 
   const { placed } = shelfPlace(
     prepared.map((p) => ({ item: p, box: { w: p.w, h: p.h + p.extra } })),
-    maxW,
+    // peça que não cabe nem girada alarga o mosaico (no A4 não há limite)
+    Math.max(maxW, ...prepared.filter((p) => p.w > maxW && p.h + p.extra > maxW).map((p) => p.w)),
     GAP,
   );
 
@@ -417,6 +418,8 @@ function sheet(p: Page, m: Molde, variant: Variant, f: Fonts, fileSummary: strin
   row('Aviamentos', m.notions);
   row('Margem de costura', '1 cm inclusa em todas as bordas, inclusive na barra. Na dobra do tecido não há margem.');
   row('Neste arquivo', fileSummary);
+  if (m.credit) row('Créditos', m.credit);
+  if (m.licenseText) paragraph(p, m.licenseText, 20, y, 170, { font: f.sans, size: 6.5, color: C.muted }, 1.3);
 }
 
 function chartPage(p: Page, m: Molde, variant: Variant, f: Fonts) {
@@ -705,7 +708,10 @@ export function A0_FORMAT_VARIANTS(m: Molde): string[] {
         const b = bbox(piece.outlines.flatMap((o) => o.cut));
         const w = b.maxX - b.minX;
         const h = b.maxY - b.minY;
-        return !((w <= pw && h <= ph) || (h <= pw && w <= ph));
+        const bigForA4 = !((w <= pw && h <= ph) || (h <= pw && w <= ph));
+        // a folha A0 também tem limite: peça maior que ela sai só no mosaico A4
+        const fitsA0 = Math.min(w, h) <= A0.w - 2 * A0.margin;
+        return bigForA4 && fitsA0;
       }),
     )
     .map((v) => v.id);
@@ -774,7 +780,7 @@ export async function renderA0(m: Molde, variantId: string): Promise<{ bytes: Ui
   const p = addPage(doc, A0);
   const layout = layoutPieces(variant, LAYOUT_WIDTH);
   const top = 80;
-  if (layout.height + top > A0.h - A0.margin) throw new Error(`${m.slug}/${variantId}: peças não cabem no A0.`);
+  if (layout.width > LAYOUT_WIDTH || layout.height + top > A0.h - A0.margin) throw new Error(`${m.slug}/${variantId}: peças não cabem no A0.`);
 
   text(p, spaced('FIOFORMA'), A0.margin + 10, 22, { font: f.sansMedium, size: 14, color: C.wine });
   text(p, `Modelo nº ${m.number} · ${m.name}${m.variants.length > 1 ? ` — ${variant.label}` : ''}`, A0.margin + 10, 38, {

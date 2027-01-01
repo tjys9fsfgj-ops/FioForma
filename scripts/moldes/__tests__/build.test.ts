@@ -14,7 +14,7 @@ describe('buildAll', () => {
     const ms = await buildAll(out);
     assert.deepEqual(
       ms.map((m) => m.number),
-      ['001', '002', '003', '004', '005'],
+      ['001', '002', '003', '004', '005', '006'],
     );
 
     for (const m of ms) {

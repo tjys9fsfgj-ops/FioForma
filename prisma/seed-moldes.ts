@@ -9,7 +9,7 @@ import type { Manifest } from '../scripts/moldes/build';
 import { shouldApplySeed } from '../src/lib/seed-guards';
 import { contentHash, readStamp, writeStamp } from './seed-stamps';
 
-const CATEGORY_BY_MOLDE: Record<string, string> = { saia: 'saia', acessorios: 'acessorios' };
+const CATEGORY_BY_MOLDE: Record<string, string> = { saia: 'saia', calca: 'calca', acessorios: 'acessorios' };
 const COLLECTION = 'basicos';
 
 const PRINT_INSTRUCTIONS =

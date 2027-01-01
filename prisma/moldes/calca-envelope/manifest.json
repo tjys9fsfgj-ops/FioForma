@@ -1,0 +1,89 @@
+{
+  "number": "006",
+  "slug": "calca-envelope",
+  "name": "Calça Envelope",
+  "tagline": "Calça ampla de amarrar, sem zíper e sem elástico. Confortável como uma saia.",
+  "description": "Calça transpassada de amarrar, no estilo das calças tailandesas, com barra abaixo do joelho. São duas peças iguais, uma costura no gancho e quatro tiras.\n\n**O que você recebe**\n- Molde da perna em tamanho real, do PP ao GG\n- Medidas de corte das tiras\n- PDF A4, plano de corte e passo a passo\n\n**Crédito:** contorno gerado a partir do molde \"Waralee\", de Wouter Van Wageningen, do projeto de código aberto [FreeSewing](https://freesewing.eu) (licença MIT, incluída no PDF). Textos e montagem do arquivo: FioForma.",
+  "priceCents": 0,
+  "category": "calca",
+  "sizes": [
+    "PP",
+    "P",
+    "M",
+    "G",
+    "GG"
+  ],
+  "fabric": "Tecidos leves com bom caimento: viscose, rayon, linho leve ou tricoline fina.",
+  "notions": "Linha.",
+  "yardage": "PP 2,05 m · P 2,10 m · M 2,15 m · G 2,20 m · GG 2,30 m\n(tecido de 1,50 m de largura, comprimento único)",
+  "chart": {
+    "title": "Medidas do corpo",
+    "notes": "Escolha pelo quadril. Por ser transpassada e de amarrar, a calça aceita folga na cintura.",
+    "rows": [
+      {
+        "size": "PP",
+        "waistCm": 62,
+        "hipCm": 88
+      },
+      {
+        "size": "P",
+        "waistCm": 66,
+        "hipCm": 92
+      },
+      {
+        "size": "M",
+        "waistCm": 70,
+        "hipCm": 96
+      },
+      {
+        "size": "G",
+        "waistCm": 76,
+        "hipCm": 102
+      },
+      {
+        "size": "GG",
+        "waistCm": 82,
+        "hipCm": 108
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "Preciso de zíper ou elástico?",
+      "answer": "Não. A calça é ajustada só pelas tiras."
+    },
+    {
+      "question": "Esta calça é grátis mesmo?",
+      "answer": "Sim. O contorno vem do projeto de código aberto FreeSewing, com crédito ao autor."
+    }
+  ],
+  "files": [
+    {
+      "fileName": "calca-envelope-a4.pdf",
+      "format": "A4",
+      "pages": 24,
+      "sizeBytes": 217905,
+      "sha256": "7ddbb9e14654a57632f3720d7caa7812721d03984fff50aa7c7a7711d4b9866c"
+    }
+  ],
+  "images": [
+    {
+      "fileName": "calca-envelope-envelope.png",
+      "alt": "Envelope do molde Calça Envelope, modelo nº 006",
+      "kind": "PECA",
+      "sha256": "3e5792e4cc3d81d313970cc0c5d06b1cbe68d26f263a902e54bb582f808e423d"
+    },
+    {
+      "fileName": "calca-envelope-tecnico.png",
+      "alt": "Desenho técnico da Calça Envelope",
+      "kind": "DETALHE",
+      "sha256": "89232a583d40764497888cd39e704d29235159e00f8cd45f2de11c2edbb70588"
+    },
+    {
+      "fileName": "calca-envelope-corte.png",
+      "alt": "Plano de corte do molde Calça Envelope",
+      "kind": "MOLDE",
+      "sha256": "5fa20756c3804e1c296655daa2fbee14e8c3ed94934b23c17b4925057cba3bec"
+    }
+  ]
+}

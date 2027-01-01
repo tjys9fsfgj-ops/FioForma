@@ -19,6 +19,8 @@ export type Piece = {
   count: number;
   onFold: boolean;
   grain: 'vertical' | 'horizontal';
+  /** No plano de corte a peça não pode girar (o fio importa). */
+  keepGrain?: boolean;
   outlines: Outline[];
 };
 
@@ -53,7 +55,10 @@ export type Molde = {
   tagline: string;
   description: string;
   priceCents: number;
-  category: 'saia' | 'acessorios';
+  category: 'saia' | 'calca' | 'acessorios';
+  /** Crédito de molde de terceiros e o texto da licença, impressos na ficha do PDF. */
+  credit?: string;
+  licenseText?: string;
   sizes: string[];
   /** Tamanho usado para a metragem de cada linha da ficha (ex.: comprimento maior). */
   yardageNote: string;
@@ -180,7 +185,7 @@ export function roundedPiece(
   };
 }
 
-export type Box = { w: number; h: number };
+export type Box = { w: number; h: number; fixed?: boolean };
 export type PlacedBox<T> = { item: T; x: number; y: number; w: number; h: number; rotated: boolean };
 
 /**
@@ -193,7 +198,7 @@ export function shelfPlace<T>(items: { item: T; box: Box }[], lane: number, gap 
       const options = [
         { w: box.w, h: box.h, rotated: false },
         { w: box.h, h: box.w, rotated: true },
-      ].filter((o) => o.w <= lane);
+      ].filter((o) => o.w <= lane && !(o.rotated && box.fixed));
       if (!options.length) throw new Error(`Peça de ${box.w.toFixed(0)}×${box.h.toFixed(0)} mm não cabe em ${lane} mm.`);
       return { item, ...options.reduce((a, c) => (c.h < a.h ? c : a)) };
     })
@@ -255,7 +260,7 @@ export function yardageMm(
       foldedHeight += box.h * piece.count;
     } else {
       const b = bbox(cut);
-      for (let i = 0; i < piece.count; i += 1) open.push({ w: b.maxX - b.minX, h: b.maxY - b.minY });
+      for (let i = 0; i < piece.count; i += 1) open.push({ w: b.maxX - b.minX, h: b.maxY - b.minY, fixed: piece.keepGrain });
     }
   }
 
@@ -322,7 +327,7 @@ export function cuttingLayout(variant: Variant, size: string, fabricWidthMm = 15
     const b = bbox(src.cut);
     const cmds = shift(src.cut, -b.minX, -b.minY);
     for (let i = 0; i < piece.count; i += 1) {
-      open.push({ item: { name: piece.name, w: b.maxX - b.minX, h: b.maxY - b.minY, cmds }, box: { w: b.maxX - b.minX, h: b.maxY - b.minY } });
+      open.push({ item: { name: piece.name, w: b.maxX - b.minX, h: b.maxY - b.minY, cmds }, box: { w: b.maxX - b.minX, h: b.maxY - b.minY, fixed: piece.keepGrain } });
     }
   }
   for (const d of variant.directCuts) {

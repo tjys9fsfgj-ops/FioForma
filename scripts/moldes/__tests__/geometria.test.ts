@@ -113,7 +113,7 @@ describe('peças na dobra', () => {
 });
 
 describe('catálogo de moldes', () => {
-  it('tem os 5 moldes na ordem dos números', () => {
+  it('tem os 6 moldes na ordem dos números', () => {
     assert.deepEqual(
       moldes.map((m) => [m.number, m.slug, m.priceCents]),
       [
@@ -122,6 +122,7 @@ describe('catálogo de moldes', () => {
         ['003', 'avental-retro', 900],
         ['004', 'bolsa-tote', 700],
         ['005', 'necessaire-box', 700],
+        ['006', 'calca-envelope', 0],
       ],
     );
   });
